@@ -9,6 +9,7 @@ import com.example.mobileadvapp.data.local.Course
 import com.example.mobileadvapp.databinding.ItemCourseBinding
 
 class CourseAdapter(
+    private val onItemClick: (Course) -> Unit,
     private val onDeleteClick: ((Course) -> Unit)? = null
 ) : ListAdapter<Course, CourseAdapter.CourseViewHolder>(DIFF) {
 
@@ -26,6 +27,8 @@ class CourseAdapter(
         holder.binding.tvCode.text = course.courseCode
         holder.binding.tvCredits.text = "SKS: ${course.credits}"
         holder.binding.tvLecturer.text = "Dosen: ${course.lecturerName}"
+
+        holder.binding.root.setOnClickListener { onItemClick(course) }
         holder.binding.btnDeleteCourse.setOnClickListener {
             onDeleteClick?.invoke(course)
         }

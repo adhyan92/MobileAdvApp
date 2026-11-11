@@ -29,6 +29,14 @@ class CourseActivity : AppCompatActivity() {
         courseViewModel = ViewModelProvider(this, factory)[CourseViewModel::class.java]
 
         adapter = CourseAdapter(
+            // Tugas 2: tampilkan detail mata kuliah saat item diklik
+            onItemClick = { course ->
+                Toast.makeText(
+                    this,
+                    "${course.courseName} (${course.courseCode}), ${course.credits} SKS, Dosen: ${course.lecturerName}",
+                    Toast.LENGTH_LONG
+                ).show()
+            },
             onDeleteClick = { course ->
                 courseViewModel.deleteCourse(course)
                 Toast.makeText(this, "Mata Kuliah Dihapus", Toast.LENGTH_SHORT).show()
