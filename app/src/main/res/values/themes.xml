@@ -7,6 +7,11 @@
 
     <style name="Theme.MobileAdvApp" parent="Base.Theme.MobileAdvApp" />
 
+    <style name="CircleImageView">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
     <style name="DropdownItem">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>

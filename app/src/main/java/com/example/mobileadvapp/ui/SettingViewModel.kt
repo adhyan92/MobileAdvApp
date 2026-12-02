@@ -24,4 +24,15 @@ class SettingViewModel(private val pref: SettingPreferences) : ViewModel() {
     fun clearUserSession() {
         viewModelScope.launch { pref.clearUserSession() }
     }
+    // Membaca URI foto profil
+    fun getProfileImageUri(): LiveData<String> {
+        return pref.getProfileImageUri().asLiveData()
+    }
+
+    // Menyimpan URI foto profil
+    fun saveProfileImageUri(uri: String) {
+        viewModelScope.launch {
+            pref.saveProfileImageUri(uri)
+        }
+    }
 }

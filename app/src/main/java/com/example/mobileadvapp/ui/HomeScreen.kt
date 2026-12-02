@@ -60,6 +60,11 @@ class HomeScreen : Fragment() {
             startActivity(Intent(requireContext(), StudentActivity::class.java))
         }
 
+        // Foto Profil -> ImageActivity
+        binding.btnFotoProfil.setOnClickListener {
+            startActivity(Intent(requireContext(), ImageActivity::class.java))
+        }
+
         // Pengaturan Tema
         binding.btnTema.setOnClickListener {
             if (findNavController().currentDestination?.id == R.id.homeScreen) {

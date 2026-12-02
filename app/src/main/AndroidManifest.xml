@@ -32,6 +32,9 @@
             android:name=".ui.CourseActivity"
             android:exported="false"
             android:label="Form Input Mata Kuliah" />
+        <activity
+            android:name=".ui.ImageActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
