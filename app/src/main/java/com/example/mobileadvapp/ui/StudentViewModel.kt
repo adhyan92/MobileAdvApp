@@ -30,6 +30,12 @@ class StudentViewModel(private val studentDao: StudentDao) : ViewModel() {
         }
     }
 
+    fun updateStudent(student: Student) {
+        viewModelScope.launch {
+            studentDao.updateStudent(student)
+        }
+    }
+
     fun deleteStudent(student: Student) {
         viewModelScope.launch {
             studentDao.deleteStudent(student)

@@ -1,15 +1,15 @@
 package com.example.mobileadvapp.ui
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.mobileadvapp.data.local.Course
 import com.example.mobileadvapp.data.local.CourseDao
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import android.util.Log
-import kotlinx.coroutines.flow.onEach
 
 class CourseViewModel(private val courseDao: CourseDao) : ViewModel() {
 
@@ -31,6 +31,12 @@ class CourseViewModel(private val courseDao: CourseDao) : ViewModel() {
                     lecturerName = lecturer
                 )
             )
+        }
+    }
+
+    fun updateCourse(course: Course) {
+        viewModelScope.launch {
+            courseDao.updateCourse(course)
         }
     }
 

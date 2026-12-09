@@ -71,6 +71,8 @@ android {
 //langsung di atas perangkat fisik atau emulator Android.
 dependencies {
 
+    implementation("androidx.recyclerview:recyclerview:1.3.2")
+
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)

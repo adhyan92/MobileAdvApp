@@ -1,6 +1,8 @@
 package com.example.mobileadvapp.ui
 
 import android.os.Bundle
+import android.widget.EditText
+import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Lifecycle
@@ -9,7 +11,9 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.mobileadvapp.data.local.AppDatabase
+import com.example.mobileadvapp.data.local.Student
 import com.example.mobileadvapp.databinding.ActivityStudentBinding
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
 
 class StudentActivity : AppCompatActivity() {
@@ -33,13 +37,81 @@ class StudentActivity : AppCompatActivity() {
         observeStudentList()
     }
 
+    private fun showOptionDialog(student: Student) {
+        val options = arrayOf("Edit Data", "Hapus Data")
+        MaterialAlertDialogBuilder(this)
+            .setTitle("Opsi Mahasiswa: ${student.name}")
+            .setItems(options) { _, which ->
+                when (which) {
+                    0 -> showEditDialog(student)
+                    1 -> confirmDelete(student)
+                }
+            }
+            .show()
+    }
+
+    private fun showEditDialog(student: Student) {
+        val layout = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(50, 20, 50, 0)
+        }
+
+        val etName = EditText(this).apply {
+            hint = "Nama Mahasiswa"
+            setText(student.name)
+        }
+        val etNim = EditText(this).apply {
+            hint = "NIM"
+            setText(student.nim)
+        }
+        val etProgram = EditText(this).apply {
+            hint = "Program Studi"
+            setText(student.studyProgram)
+        }
+
+        layout.addView(etName)
+        layout.addView(etNim)
+        layout.addView(etProgram)
+
+        MaterialAlertDialogBuilder(this)
+            .setTitle("Edit Data")
+            .setView(layout)
+            .setPositiveButton("Simpan") { _, _ ->
+                val name = etName.text.toString().trim()
+                val nim = etNim.text.toString().trim()
+                val program = etProgram.text.toString().trim()
+
+                if (name.isNotEmpty() && nim.isNotEmpty() && program.isNotEmpty()) {
+                    val updatedStudent = student.copy(
+                        name = name,
+                        nim = nim,
+                        studyProgram = program
+                    )
+                    studentViewModel.updateStudent(updatedStudent)
+                    Toast.makeText(this, "Data berhasil diperbarui", Toast.LENGTH_SHORT).show()
+                } else {
+                    Toast.makeText(this, "Lengkapi semua data mahasiswa", Toast.LENGTH_SHORT).show()
+                }
+            }
+            .setNegativeButton("Batal", null)
+            .show()
+    }
+
+    private fun confirmDelete(student: Student) {
+        MaterialAlertDialogBuilder(this)
+            .setTitle("Hapus Data")
+            .setMessage("Apakah Anda yakin ingin menghapus data ${student.name}?")
+            .setPositiveButton("Hapus") { _, _ ->
+                studentViewModel.deleteStudent(student)
+                Toast.makeText(this, "Data berhasil dihapus", Toast.LENGTH_SHORT).show()
+            }
+            .setNegativeButton("Batal", null)
+            .show()
+    }
+
     private fun setupRecyclerView() {
         studentAdapter = StudentAdapter { student ->
-            Toast.makeText(
-                this,
-                "Mahasiswa: ${student.name} (${student.nim})",
-                Toast.LENGTH_SHORT
-            ).show()
+            showOptionDialog(student)
         }
         binding.rvStudents.apply {
             layoutManager = LinearLayoutManager(this@StudentActivity)
