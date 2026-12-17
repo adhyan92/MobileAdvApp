@@ -32,11 +32,14 @@ class AsyncActivity : AppCompatActivity() {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 asyncViewModel.uiState.collect { state ->
                     binding.progressBar.progress = state.progress
+                    binding.progressBar.visibility =
+                        if (state.isCancelled) android.view.View.GONE else android.view.View.VISIBLE
+
                     binding.tvProfile.text = "Profil Pengguna: ${state.userName ?: "-"}"
-                    binding.tvStatus.text = buildString {
-                        append("Progres Unduhan: ${state.progress}%")
-                        state.error?.let { append("\nError: $it") }
-                        if (state.isCancelled) append("\nUnduhan dibatalkan")
+                    binding.tvStatus.text = when {
+                        state.isCancelled -> "Unduhan dibatalkan oleh user"
+                        state.error != null -> "Progres Unduhan: ${state.progress}%\nError: ${state.error}"
+                        else -> "Progres Unduhan: ${state.progress}%"
                     }
                 }
             }
