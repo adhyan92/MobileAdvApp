@@ -106,4 +106,9 @@
             app:popUpTo="@id/categoryFragment"
             app:popUpToInclusive="false" />
     </fragment>
+
+    <fragment
+        android:id="@+id/asyncFragment"
+        android:name="com.example.mobileadvapp.ui.AsyncActivity"
+        android:label="Async" />
 </navigation>

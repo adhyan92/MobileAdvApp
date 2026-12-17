@@ -65,6 +65,10 @@ class HomeScreen : Fragment() {
             startActivity(Intent(requireContext(), ImageActivity::class.java))
         }
 
+        binding.btnAsync.setOnClickListener {
+            startActivity(Intent(it.context, AsyncActivity::class.java))
+        }
+
         // Pengaturan Tema
         binding.btnTema.setOnClickListener {
             if (findNavController().currentDestination?.id == R.id.homeScreen) {

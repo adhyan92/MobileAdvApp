@@ -35,6 +35,10 @@
         <activity
             android:name=".ui.ImageActivity"
             android:exported="false" />
+        <activity
+            android:name=".ui.AsyncActivity"
+            android:exported="false"
+            android:label="Simulasi Pemrosesan Asinkron (Coroutines &amp; Flow)" />
     </application>
 
 </manifest>
